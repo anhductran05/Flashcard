@@ -124,7 +124,15 @@ function move(step) {
 el('prev').onclick = () => move(-1);
 el('next').onclick = () => move(1);
 el('card').onclick = () => {flipped = !flipped; render();};
-el('topic').onchange = () => {index = 0; flipped = false; showStudy();};
+el('topic').onchange = () => {
+ if (!canLeavePractice()) {
+  el('topic').value = roundTopic;
+  return;
+ }
+ index = 0;
+ flipped = false;
+ showStudy();
+};
 el('save').onclick = () => {
  const word = cards()[index][0];
  if (saved.has(word)) saved.delete(word); else saved.add(word);
@@ -134,6 +142,12 @@ el('save').onclick = () => {
 };
 render();
 let round = [], position = 0, score = 0;
+let roundTopic = '';
+function canLeavePractice() {
+ const answered = score + missedWords.length;
+ return el('quiz').hidden || answered === 0 || answered === round.length ||
+  window.confirm('Thoát bài đang làm? Các câu đã trả lời trong lượt này sẽ không được lưu. Chọn Hủy để tiếp tục làm bài.');
+}
 function shuffle(items) {
  const result = [...items];
  for (let i = result.length - 1; i > 0; i--) {
@@ -148,6 +162,7 @@ function showStudy() {
  render();
 }
 function startQuiz(mode = practiceMode) {
+ roundTopic = el('topic').value;
  practiceMode = mode;
  missedWords = [];
  round = shuffle(cards()).slice(0,Number(el('length').value));
@@ -208,7 +223,12 @@ function normalizeAnswer(text) {
 el('typing').onsubmit = event => {
  event.preventDefault();
  const value = normalizeAnswer(el('entry').value);
- if (!value || el('entry').disabled) return;
+ if (el('entry').disabled) return;
+ if (!value) {
+  el('feedback').textContent = 'Hãy nhập một từ tiếng Anh.';
+  el('entry').focus();
+  return;
+ }
  el('entry').disabled = true;
  el('typing').querySelector('button').disabled = true;
  const word = round[position][0];
@@ -267,7 +287,11 @@ el('keep').onclick = () => {
  el('keep').hidden = true;
  el('feedback').textContent += ' Đã lưu vào bộ ôn lại.';
 };
-el('back').onclick = () => {showStudy(); el('startQuiz').focus();};
+el('back').onclick = () => {
+ if (!canLeavePractice()) return;
+ showStudy();
+ el(practiceMode === 'Luyện gõ từ' ? 'startTyping' : 'startQuiz').focus();
+};
 if (location.search === '?demo=typing') {
  el('length').value = '5';
  startQuiz('Luyện gõ từ');

@@ -4,6 +4,8 @@ Lá từ giúp người học tự kiểm tra khả năng nhớ nghĩa của 75 
 
 ## Cách mở bài
 
+Trên GitHub, mở trang chính của kho **Flashcard**, chọn **Code → Download ZIP**, rồi giải nén. Mở thư mục vừa giải nén và nhấp đúp vào `index.html` để chạy bài. Với kho riêng tư, giảng viên cần đăng nhập bằng tài khoản đã được cấp quyền.
+
 Đặt `README.md` và [index.html](./index.html) trong cùng một thư mục. Nhấp đúp vào `index.html` để mở bằng trình duyệt. Trang hoạt động ngoại tuyến vì mã HTML, CSS, JavaScript và toàn bộ từ vựng đều nằm trong tệp này.
 
 ## Kiểm tra nhanh
