@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lá từ · Flashcard tiếng Anh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#112c28;color:#f6f2de;font:1rem/1.5 "Segoe UI",Arial,sans-serif}header,main{max-width:1120px;margin:auto;padding:0 5vw}header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #46605a}header strong{display:flex;align-items:center;gap:10px;font-size:1.65rem}header small{color:#d1d8c9;font-size:.9rem}.logo{font-size:2rem;color:#f0ab80}main{padding-top:clamp(32px,6vh,70px);padding-bottom:40px}h1{font:600 clamp(2rem,4vw,3.25rem)/1.18 "Segoe UI",Arial,sans-serif;margin:0 0 32px;letter-spacing:normal}.card{position:relative;isolation:isolate;overflow:hidden;background:#e7ecd9;color:#183b34;border-radius:24px;min-height:390px;padding:42px}.scene{position:absolute;right:0;bottom:0;width:52%;height:100%;overflow:hidden;z-index:-1;background:linear-gradient(120deg,transparent,#f6dfb1)}.sun{position:absolute;width:25%;aspect-ratio:1;border-radius:50%;background:#e89a6f;right:19%;top:20%}.hill{position:absolute;width:145%;height:60%;border-radius:50% 50% 0 0;bottom:-27%;right:-30%;transform:rotate(-17deg);background:#68886c}.hill:nth-child(2){bottom:-13%;right:-57%;background:#b5c6a1;transform:rotate(-28deg)}.hill:last-child{bottom:-46%;right:-9%;background:#385e50;transform:rotate(13deg)}button{cursor:pointer;font:inherit;border:0}button:focus-visible{outline:3px solid #e5794d;outline-offset:3px}.modes{display:inline-flex;gap:4px;padding:4px;background:#d2dcc9;border-radius:99px}.modes button{padding:7px 18px;border-radius:99px;background:transparent;color:#254539}.modes button[aria-pressed=true]{background:#fffdf1}.clock{font-size:clamp(5rem,11vw,8rem);font-weight:550;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.075em}.controls{display:flex;gap:12px;margin-top:14px}.controls button{padding:12px 24px;border-radius:99px;background:#173f35;color:white}.controls button+button{color:#214438;background:#f7f8e9}.note{margin-top:24px;display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:18px;border:1px solid #49645a;border-radius:16px;padding:22px 28px}.note label{font-size:1.2rem;font-weight:600}input{width:100%;background:#203c35;border:1px solid #638075;border-radius:9px;color:white;padding:12px;font:inherit}input::placeholder{color:#beccbc}@media(max-width:620px){header{height:65px}.card{padding:26px 20px 115px;min-height:360px}.scene{width:100%;height:30%;background:transparent}.sun{width:45px;top:0}.note{grid-template-columns:1fr;gap:10px;padding:20px}.clock{margin-top:14px}}
+</style>
+<style>
+.deck{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}select{font:inherit;border:1px solid #657c70;border-radius:8px;padding:7px;background:#203c35;color:white}.card{display:block;width:100%;text-align:left;min-height:300px}.card:focus-visible{outline:4px solid #edaa84}.card small,.card strong,.card em{display:block;position:relative}.card small{font-size:1rem}.card strong{font:600 clamp(2rem,4.5vw,3.5rem)/1.22 "Segoe UI",Arial,sans-serif;max-width:70%;margin:15px 0}.card em{font-style:normal;max-width:55%}.controls{flex-wrap:wrap}.controls button{background:#f4e7cc;color:#193c33}.controls button+button{background:#314e44;color:white}.controls button:disabled{opacity:.45;cursor:default}#progress{border-inline-start:1px solid #658076;padding-inline-start:12px}@media(max-width:620px){.card strong,.card em{max-width:100%}.controls button{padding:10px 16px}}
+</style>
+<style>[hidden]{display:none!important}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.answers button{padding:12px;background:#fffdf1;color:#183b34;border:1px solid #889d86;border-radius:12px}.answers button.correct{background:#c2e2ae;border-color:#36603b}.answers button.wrong{background:#ffd5c6;border-color:#974d33}#question{font:600 clamp(1.65rem,3.5vw,2.75rem)/1.25 "Segoe UI",Arial,sans-serif;margin:8px 0 18px}</style><style>.practice,#stats{margin-top:24px}.practice button,#typing button{border-radius:24px;padding:9px 18px;background:#f3e6c9;color:#193c33}#stats{border-top:1px solid #658076;padding:18px 0}summary{cursor:pointer;font-weight:600}#quiz .card{min-height:0;padding:clamp(20px,4vw,40px)}#feedback:empty{display:none}#typing input{display:block;margin:8px 0;max-width:28rem}#typing button{background:#234b40;color:white}</style><header><strong><span class="logo" aria-hidden="true">◒</span>Lá từ</strong><small>Tiếng Anh · Tiếng Việt</small></header>
+<main><h1>Flashcard từ vựng</h1><div class="deck"><label for="topic">Chủ đề</label><select id="topic"><option>Du lịch</option><option>Ẩm thực</option><option>Công việc</option><option>Học tập</option><option>Thiên nhiên</option><option>Ôn lại</option></select><span id="progress"></span></div>
+<section id="study"><button class="card" id="card"><span class="scene" aria-hidden="true"><i class="sun"></i><i class="hill"></i><i class="hill"></i><i class="hill"></i></span><small id="side"></small><strong id="word"></strong><em id="hint"></em></button>
+<div class="controls"><button id="next">Thẻ tiếp</button><button id="prev">Thẻ trước</button><button id="save">Lưu để ôn</button></div><div class="deck practice"><label for="length">Số câu luyện</label><select id="length"><option>5</option><option>10</option><option selected>15</option></select><button id="startQuiz">Làm trắc nghiệm</button><button id="startTyping">Luyện gõ từ</button></div><p id="count" role="status"></p></section><section id="quiz" hidden><div class="card"><small id="instruction"></small><h2 id="question" tabindex="-1"></h2><div class="answers" id="answers"></div><form id="typing" hidden><label for="entry">Từ tiếng Anh</label><input id="entry" autocomplete="off" spellcheck="false" required><button>Kiểm tra</button></form><p id="feedback" role="status"></p></div><div class="controls"><button id="advance" hidden>Câu tiếp</button><button id="keep" hidden>Lưu từ này</button><button id="back">Về flashcard</button></div></section><details id="stats"><summary>Tiến độ học tập</summary><h3>Lịch sử bài luyện</h3><ul id="history"></ul><h3>Từ thường sai</h3><ul id="mistakes"></ul></details></main>
+<script>
+const decks = {
+ 'Du lịch': [
+ ['journey','hành trình','Our journey begins in Hanoi.'],
+ ['luggage','hành lý','I left my luggage at the hotel.'],
+ ['departure','sự khởi hành','Our departure is at noon.'],
+ ['itinerary','lịch trình','We planned our itinerary together.'],
+ ['destination','điểm đến','Hue is our next destination.'],
+ ["passport","hộ chiếu","I put my passport in my bag."],
+ ["boarding pass","thẻ lên máy bay","Please show your boarding pass at the gate."],
+ ["platform","sân ga","Our train leaves from platform three."],
+ ["fare","giá vé","The bus fare includes one suitcase."],
+ ["reservation","chỗ đã đặt","We have a reservation for two nights."],
+ ["landmark","địa danh nổi bật","The old bridge is a famous landmark."],
+ ["customs","hải quan","We went through customs after landing."],
+ ["souvenir","quà lưu niệm","I bought a small souvenir for my sister."],
+ ["delay","sự chậm trễ","Fog caused a delay at the airport."],
+ ["round trip","chuyến đi khứ hồi","The round trip takes six hours."]],
+ 'Ẩm thực': [
+ ['ingredient','nguyên liệu','Ginger is the main ingredient.'],
+ ['flavour','hương vị','This soup has a rich flavour.'],
+ ['recipe','công thức nấu ăn','My sister shared her recipe.'],
+ ['simmer','nấu liu riu','Let the sauce simmer.'],
+ ['crispy','giòn','The bread is warm and crispy.'],
+ ["slice","thái lát","Slice the cucumber before serving."],
+ ["peel","gọt vỏ","Peel the potatoes before boiling them."],
+ ["stir","khuấy","Stir the sugar into the tea."],
+ ["steam","hấp","We steam the fish with ginger."],
+ ["grill","nướng trên vỉ","They grill corn over hot coals."],
+ ["dough","khối bột nhào","Cover the dough with a clean towel."],
+ ["broth","nước dùng","The noodles are served in hot broth."],
+ ["ripe","chín (trái cây)","These mangoes are ripe and sweet."],
+ ["sour","chua","The lemon juice tastes sour."],
+ ["portion","khẩu phần","One portion of rice is enough for me."]],
+ 'Công việc': [
+ ['deadline','hạn chót','Our deadline is Friday.'],
+ ['colleague','đồng nghiệp','My colleague helped me today.'],
+ ['meeting','cuộc họp','The meeting starts at nine.'],
+ ['schedule','lịch làm việc','Let me check my schedule.'],
+ ['feedback','ý kiến phản hồi','Thank you for your feedback.'],
+ ["task","nhiệm vụ","My first task is to check the orders."],
+ ["shift","ca làm việc","My shift starts at eight."],
+ ["salary","tiền lương","The company pays my salary every month."],
+ ["invoice","hóa đơn thanh toán","Please send the invoice by email."],
+ ["budget","ngân sách","Our team has a small travel budget."],
+ ["report","bản báo cáo","I sent the report to my manager."],
+ ["hire","tuyển dụng","The shop plans to hire two assistants."],
+ ["training","hoạt động đào tạo","New employees receive training in June."],
+ ["promotion","sự thăng chức","She earned a promotion last year."],
+ ["agenda","chương trình họp","The first item on the agenda is the budget."]],
+ 'Học tập': [
+ ["assignment","bài tập được giao","Our assignment is to write a short story."],
+ ["lecture","bài giảng","The lecture starts at ten."],
+ ["library","thư viện","I borrow books from the library."],
+ ["semester","học kỳ","We study biology this semester."],
+ ["textbook","sách giáo khoa","Open your textbook to page twelve."],
+ ["notebook","vở ghi","I keep new words in my notebook."],
+ ["essay","bài luận","She wrote an essay about city life."],
+ ["scholarship","học bổng","He won a scholarship to study music."],
+ ["revise","ôn tập","We revise together before the exam."],
+ ["dictionary","từ điển","Look up the word in a dictionary."],
+ ["classmate","bạn cùng lớp","My classmate lent me a pencil."],
+ ["experiment","thí nghiệm","We did an experiment with water."],
+ ["grade","điểm số","She earned a high grade in maths."],
+ ["campus","khuôn viên trường","Our campus has a large lake."],
+ ["timetable","thời khóa biểu","The new timetable lists all our classes."]],
+ 'Thiên nhiên': [
+ ["forest","rừng","A narrow path runs through the forest."],
+ ["stream","suối","We crossed a stream on our walk."],
+ ["valley","thung lũng","A river flows through the valley."],
+ ["coast","bờ biển","We live near the coast."],
+ ["waterfall","thác nước","The waterfall is loud after heavy rain."],
+ ["soil","đất trồng","This soil is good for growing beans."],
+ ["seed","hạt giống","Plant one seed in each pot."],
+ ["root","rễ cây","The root takes in water from the soil."],
+ ["branch","cành cây","A bird landed on the branch."],
+ ["shade","bóng râm","We sat in the shade of a tree."],
+ ["breeze","gió nhẹ","A cool breeze came through the window."],
+ ["drought","hạn hán","The drought dried up the village pond."],
+ ["wildlife","động vật hoang dã","The park protects local wildlife."],
+ ["habitat","môi trường sống","The wetland is a habitat for frogs."],
+ ["tide","thủy triều","The tide rises twice a day here."]]
+};
+const el = id => document.getElementById(id);
+let saved = new Set();
+try {saved = new Set(JSON.parse(localStorage.getItem('la-tu-review') || '[]'));} catch {}
+let index = 0, flipped = false;
+function cards() {
+ return decks[el('topic').value] || Object.values(decks).flat().filter(entry => saved.has(entry[0]));
+}
+function render() {
+ const list = cards();
+ index = Math.min(index, Math.max(0,list.length - 1));
+ const current = list[index];
+ el('progress').textContent = current ? 'Thẻ ' + (index+1) + ' / ' + list.length : '0 thẻ';
+ el('side').textContent = flipped ? 'Tiếng Việt' : 'Tiếng Anh';
+ el('word').textContent = current ? current[flipped ? 1 : 0] : 'Chưa có thẻ';
+ el('hint').textContent = current ? (flipped ? current[2] : 'Nhấn để xem nghĩa') : 'Chọn một chủ đề rồi nhấn “Lưu để ôn”.';
+ el('save').textContent = current && saved.has(current[0]) ? 'Bỏ lưu' : 'Lưu để ôn';
+ el('startTyping').disabled = el('startQuiz').disabled = el('card').disabled = el('save').disabled = !current;
+ el('prev').disabled = el('next').disabled = list.length < 2;
+ el('count').textContent = 'Đã lưu ' + saved.size + ' từ để ôn lại';
+}
+function move(step) {
+ index = (index + step + cards().length) % cards().length;
+ flipped = false;
+ render();
+}
+el('prev').onclick = () => move(-1);
+el('next').onclick = () => move(1);
+el('card').onclick = () => {flipped = !flipped; render();};
+el('topic').onchange = () => {index = 0; flipped = false; showStudy();};
+el('save').onclick = () => {
+ const word = cards()[index][0];
+ if (saved.has(word)) saved.delete(word); else saved.add(word);
+ try {localStorage.setItem('la-tu-review',JSON.stringify([...saved]));} catch {}
+ if (el('topic').value === 'Ôn lại') flipped = false;
+ render();
+};
+render();
+let round = [], position = 0, score = 0;
+function shuffle(items) {
+ const result = [...items];
+ for (let i = result.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [result[i],result[j]] = [result[j],result[i]];
+ }
+ return result;
+}
+function showStudy() {
+ el('quiz').hidden = true;
+ el('study').hidden = false;
+ render();
+}
+function startQuiz(mode = practiceMode) {
+ practiceMode = mode;
+ missedWords = [];
+ round = shuffle(cards()).slice(0,Number(el('length').value));
+ position = score = 0;
+ el('study').hidden = true;
+ el('quiz').hidden = false;
+ showQuestion();
+}
+let practiceMode = 'Trắc nghiệm', missedWords = [];
+const historyPrefix = 'la-tu-session:';
+const memorySessions = new Map();
+function refreshStats() {
+ const sessions = new Map(memorySessions);
+ try {
+  for (const key of Object.keys(localStorage).filter(key => key.startsWith(historyPrefix))) {
+   sessions.set(key, JSON.parse(localStorage.getItem(key)));
+  }
+ } catch {}
+ const records = [...sessions.values()].sort((a,b) => b.time - a.time);
+ const mistakes = new Map();
+ for (const record of records) {
+  for (const word of record.missed) mistakes.set(word,(mistakes.get(word) || 0) + 1);
+ }
+ function list(id, lines, empty) {
+  el(id).replaceChildren();
+  for (const line of lines.length ? lines : [empty]) {
+   const item = document.createElement('li');
+   item.textContent = line;
+   el(id).append(item);
+  }
+ }
+ list('history', records.map(r => new Date(r.time).toLocaleString('vi-VN') + ' · ' + r.topic + ' · ' + r.mode + ' · ' + r.score + '/' + r.total), 'Chưa có bài luyện hoàn thành.');
+ list('mistakes', [...mistakes].sort((a,b)=>b[1]-a[1]).map(([word,count])=>word + ' · ' + count + ' lần sai'), 'Chưa ghi nhận từ sai.');
+}
+function recordSession() {
+ const time = Date.now();
+ const key = historyPrefix + time + '-' + Math.random().toString(36).slice(2);
+ const record = {time, topic:el('topic').value, mode:practiceMode, score, total:round.length, missed:[...missedWords]};
+ memorySessions.set(key,record);
+ try {localStorage.setItem(key,JSON.stringify(record));} catch {}
+ refreshStats();
+}
+el('stats').ontoggle = refreshStats;
+refreshStats();
+function markAnswer(correct, answer) {
+ const [word,,example] = round[position];
+ if (correct) score++;
+ else missedWords.push(word);
+ el('feedback').textContent = (correct ? 'Chính xác! ' : 'Đáp án đúng là “' + answer + '”. ') + example;
+ el('keep').hidden = correct || saved.has(word);
+ el('advance').textContent = position + 1 === round.length ? 'Xem kết quả' : 'Câu tiếp';
+ el('advance').hidden = false;
+ if (position + 1 === round.length) recordSession();
+}
+function normalizeAnswer(text) {
+ return text.trim().toLowerCase().replace(/\s+/g,' ');
+}
+el('typing').onsubmit = event => {
+ event.preventDefault();
+ const value = normalizeAnswer(el('entry').value);
+ if (!value || el('entry').disabled) return;
+ el('entry').disabled = true;
+ el('typing').querySelector('button').disabled = true;
+ const word = round[position][0];
+ markAnswer(value === normalizeAnswer(word) || (word === 'flavour' && value === 'flavor'),word);
+ el('advance').focus();
+};
+function showQuestion() {
+ const typing = practiceMode === 'Luyện gõ từ';
+ const finished = position === round.length;
+ el('progress').textContent = finished ? 'Hoàn thành' : 'Câu ' + (position + 1) + ' / ' + round.length;
+ el('instruction').textContent = finished ? 'Kết quả bài luyện' : (typing ? 'Gõ từ tiếng Anh tương ứng' : 'Chọn nghĩa tiếng Việt');
+ el('question').textContent = finished ? score + ' / ' + round.length + ' câu đúng' : round[position][typing ? 1 : 0];
+ el('question').focus();
+ el('answers').replaceChildren();
+ el('keep').hidden = true;
+ el('feedback').textContent = '';
+ el('advance').hidden = !finished;
+ el('typing').hidden = finished || !typing;
+ if (finished) {
+  el('advance').textContent = 'Làm lại';
+  return;
+ }
+ if (typing) {
+  el('entry').disabled = false;
+  el('entry').value = '';
+  el('typing').querySelector('button').disabled = false;
+  el('entry').focus();
+  return;
+ }
+ const meaning = round[position][1];
+ const others = Object.values(decks).flat().map(card => card[1]).filter(value => value !== meaning);
+ for (const option of shuffle([meaning,...shuffle(others).slice(0,3)])) {
+  const button = document.createElement('button');
+  button.textContent = option;
+  button.onclick = () => {
+   const correct = option === meaning;
+   markAnswer(correct,meaning);
+   for (const choice of el('answers').children) {
+    choice.disabled = true;
+    if (choice.textContent === meaning) choice.className = 'correct';
+   }
+   if (!correct) button.className = 'wrong';
+  };
+  el('answers').append(button);
+ }
+}
+el('startQuiz').onclick = () => startQuiz('Trắc nghiệm');
+el('startTyping').onclick = () => startQuiz('Luyện gõ từ');
+el('advance').onclick = () => {
+ if (position === round.length) startQuiz();
+ else {position++; showQuestion();}
+};
+el('keep').onclick = () => {
+ saved.add(round[position][0]);
+ try {localStorage.setItem('la-tu-review',JSON.stringify([...saved]));} catch {}
+ el('keep').hidden = true;
+ el('feedback').textContent += ' Đã lưu vào bộ ôn lại.';
+};
+el('back').onclick = () => {showStudy(); el('startQuiz').focus();};
+if (location.search === '?demo=typing') {
+ el('length').value = '5';
+ startQuiz('Luyện gõ từ');
+}
+</script></html>
+
+
+
+
+
