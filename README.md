@@ -34,3 +34,32 @@ Danh sách ôn tập được lưu bằng `localStorage` của trình duyệt. �
 - Trong **Luyện gõ từ**, đọc nghĩa tiếng Việt, nhập từ hoặc cụm từ tiếng Anh rồi nhấn **Enter** hoặc **Kiểm tra**. Hệ thống bỏ qua khác biệt chữ hoa, chữ thường và khoảng trắng thừa.
 - Để kiểm tra điểm, chọn bài gõ 5 câu, trả lời sai một câu và đúng bốn câu. Sau câu cuối, nhấn **Xem kết quả**. Mở **Tiến độ học tập** để kiểm tra điểm 4/5, thời điểm, chủ đề, chế độ và số lần sai của từ vừa luyện.
 - Lịch sử ghi nhận khi đã trả lời câu cuối, được giữ trong cùng trình duyệt sau khi tải lại trang. Bài dở dang chưa được tính. Mục **Từ thường sai** tổng hợp cả hai chế độ, xếp theo số lần trả lời sai giảm dần.
+
+## Trợ lý từ vựng
+
+Mở **Trợ lý từ vựng** bên dưới phần tiến độ. Khi mở trực tiếp HTML, trợ lý tra trong 75 thẻ có sẵn. Thử nhập **journey nghĩa là gì?** để xem nghĩa và ví dụ.
+
+Để trò chuyện với AI, mở PowerShell tại thư mục dự án. Cần Python 3 và khóa OpenAI API có hạn mức. Nhập khóa qua hộp nhập ẩn trong phiên PowerShell hiện tại:
+
+~~~powershell
+$env:OPENAI_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password
+python chat_server.py
+~~~
+
+Mở **http://127.0.0.1:8718/**. Khi trợ lý hiển thị **Gia sư AI**, hãy hỏi “Phân biệt journey và trip”, rồi hỏi tiếp “Cho tôi hai ví dụ”. Máy chủ dùng OpenAI Responses API với mô hình mặc định gpt-5-mini. Có thể đặt biến môi trường OPENAI_MODEL trước khi chạy để dùng mô hình khác hỗ trợ Responses API. Hội thoại chỉ nằm trong bộ nhớ của trang cho đến khi tải lại. Khóa nằm ở máy chủ. [Hướng dẫn OpenAI API](https://developers.openai.com/api/docs/quickstart)
+
+## Thư viện và thẻ cá nhân
+
+Mở **Thư viện từ và thẻ cá nhân**, nhập `hanh trinh` rồi chọn **Mở thẻ** ở kết quả **journey**. Có thể tìm theo tiếng Anh, nghĩa tiếng Việt hoặc tiếng Việt không dấu.
+
+Chọn **Tạo hoặc sửa thẻ cá nhân**, nhập từ mới, nghĩa và câu ví dụ rồi nhấn **Lưu thẻ**. Chuyển chủ đề sang **Thẻ của tôi** để lật thẻ, luyện gõ hoặc làm trắc nghiệm. Hai nút **Sửa** và **Xóa** nằm cạnh từ cá nhân trong danh sách tìm kiếm. Các thẻ được lưu trong trình duyệt đang dùng.
+
+## Kỹ năng kỹ thuật thể hiện trong bài
+
+| Kỹ năng | Minh họa trong dự án |
+| --- | --- |
+| HTML và CSS responsive | Biểu mẫu có nhãn, nhóm nội dung thu gọn và bố cục thích ứng với chiều rộng màn hình. |
+| JavaScript và DOM | Quản lý bộ thẻ, tìm kiếm tiếng Việt không dấu và cập nhật kết quả ngay khi nhập. |
+| Lưu trữ trên trình duyệt | Dùng localStorage để lưu thẻ cá nhân, bộ ôn và lịch sử. |
+| Python và HTTP API | Máy chủ tùy chọn nhận hội thoại, gọi OpenAI Responses API và trả kết quả cho giao diện. |
+| Git, GitHub và kiểm thử | Quản lý phiên bản và kiểm tra luồng sử dụng qua trình duyệt. |

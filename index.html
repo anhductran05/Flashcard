@@ -2,7 +2,20 @@
 <html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lá từ · Flashcard tiếng Anh</title>
+<style>
+#tutor{padding:18px 0;border-top:1px solid #658076}
+#chatForm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#chatForm label{width:100%}
+#message{flex:1;min-width:10rem}
+#sendChat{padding:12px 22px;background:#f3e6c9;color:#193c33;border-radius:24px}
+#conversation{max-height:22rem;overflow:auto}
+#conversation p{white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:2px solid #789883;padding-inline-start:12px}
+</style><style>
+#library{margin-bottom:24px;padding:16px 20px;border:1px solid #587568;border-radius:16px}
+#library label{display:block;margin:8px 0}#library input{margin:5px 0}#library ul{list-style:none;padding:0;max-height:18rem;overflow:auto}
+#library li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #46605a}
+#library li span{flex:1;min-width:11rem;overflow-wrap:anywhere}#library button{padding:7px 14px;border-radius:20px;background:#e7ecd9;color:#193c33}
+</style><title>Lá từ · Flashcard tiếng Anh</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#112c28;color:#f6f2de;font:1rem/1.5 "Segoe UI",Arial,sans-serif}header,main{max-width:1120px;margin:auto;padding:0 5vw}header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #46605a}header strong{display:flex;align-items:center;gap:10px;font-size:1.65rem}header small{color:#d1d8c9;font-size:.9rem}.logo{font-size:2rem;color:#f0ab80}main{padding-top:clamp(32px,6vh,70px);padding-bottom:40px}h1{font:600 clamp(2rem,4vw,3.25rem)/1.18 "Segoe UI",Arial,sans-serif;margin:0 0 32px;letter-spacing:normal}.card{position:relative;isolation:isolate;overflow:hidden;background:#e7ecd9;color:#183b34;border-radius:24px;min-height:390px;padding:42px}.scene{position:absolute;right:0;bottom:0;width:52%;height:100%;overflow:hidden;z-index:-1;background:linear-gradient(120deg,transparent,#f6dfb1)}.sun{position:absolute;width:25%;aspect-ratio:1;border-radius:50%;background:#e89a6f;right:19%;top:20%}.hill{position:absolute;width:145%;height:60%;border-radius:50% 50% 0 0;bottom:-27%;right:-30%;transform:rotate(-17deg);background:#68886c}.hill:nth-child(2){bottom:-13%;right:-57%;background:#b5c6a1;transform:rotate(-28deg)}.hill:last-child{bottom:-46%;right:-9%;background:#385e50;transform:rotate(13deg)}button{cursor:pointer;font:inherit;border:0}button:focus-visible{outline:3px solid #e5794d;outline-offset:3px}.modes{display:inline-flex;gap:4px;padding:4px;background:#d2dcc9;border-radius:99px}.modes button{padding:7px 18px;border-radius:99px;background:transparent;color:#254539}.modes button[aria-pressed=true]{background:#fffdf1}.clock{font-size:clamp(5rem,11vw,8rem);font-weight:550;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.075em}.controls{display:flex;gap:12px;margin-top:14px}.controls button{padding:12px 24px;border-radius:99px;background:#173f35;color:white}.controls button+button{color:#214438;background:#f7f8e9}.note{margin-top:24px;display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:18px;border:1px solid #49645a;border-radius:16px;padding:22px 28px}.note label{font-size:1.2rem;font-weight:600}input{width:100%;background:#203c35;border:1px solid #638075;border-radius:9px;color:white;padding:12px;font:inherit}input::placeholder{color:#beccbc}@media(max-width:620px){header{height:65px}.card{padding:26px 20px 115px;min-height:360px}.scene{width:100%;height:30%;background:transparent}.sun{width:45px;top:0}.note{grid-template-columns:1fr;gap:10px;padding:20px}.clock{margin-top:14px}}
 </style>
@@ -10,9 +23,29 @@
 .deck{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}select{font:inherit;border:1px solid #657c70;border-radius:8px;padding:7px;background:#203c35;color:white}.card{display:block;width:100%;text-align:left;min-height:300px}.card:focus-visible{outline:4px solid #edaa84}.card small,.card strong,.card em{display:block;position:relative}.card small{font-size:1rem}.card strong{font:600 clamp(2rem,4.5vw,3.5rem)/1.22 "Segoe UI",Arial,sans-serif;max-width:70%;margin:15px 0}.card em{font-style:normal;max-width:55%}.controls{flex-wrap:wrap}.controls button{background:#f4e7cc;color:#193c33}.controls button+button{background:#314e44;color:white}.controls button:disabled{opacity:.45;cursor:default}#progress{border-inline-start:1px solid #658076;padding-inline-start:12px}@media(max-width:620px){.card strong,.card em{max-width:100%}.controls button{padding:10px 16px}}
 </style>
 <style>[hidden]{display:none!important}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.answers button{padding:12px;background:#fffdf1;color:#183b34;border:1px solid #889d86;border-radius:12px}.answers button.correct{background:#c2e2ae;border-color:#36603b}.answers button.wrong{background:#ffd5c6;border-color:#974d33}#question{font:600 clamp(1.65rem,3.5vw,2.75rem)/1.25 "Segoe UI",Arial,sans-serif;margin:8px 0 18px}</style><style>.practice,#stats{margin-top:24px}.practice button,#typing button{border-radius:24px;padding:9px 18px;background:#f3e6c9;color:#193c33}#stats{border-top:1px solid #658076;padding:18px 0}summary{cursor:pointer;font-weight:600}#quiz .card{min-height:0;padding:clamp(20px,4vw,40px)}#feedback:empty{display:none}#typing input{display:block;margin:8px 0;max-width:28rem}#typing button{background:#234b40;color:white}</style><header><strong><span class="logo" aria-hidden="true">◒</span>Lá từ</strong><small>Tiếng Anh · Tiếng Việt</small></header>
-<main><h1>Flashcard từ vựng</h1><div class="deck"><label for="topic">Chủ đề</label><select id="topic"><option>Du lịch</option><option>Ẩm thực</option><option>Công việc</option><option>Học tập</option><option>Thiên nhiên</option><option>Ôn lại</option></select><span id="progress"></span></div>
+<main><h1>Flashcard từ vựng</h1>
+<details id="library"><summary>Thư viện từ và thẻ cá nhân</summary>
+<label>Tìm từ hoặc nghĩa<input type="search" id="searchWord" placeholder="Ví dụ: hành trình"></label>
+<p id="foundCount" role="status"></p><ul id="foundWords"></ul>
+<details><summary>Tạo hoặc sửa thẻ cá nhân</summary>
+<form id="cardForm"><label>Từ tiếng Anh<input id="customWord" required maxlength="80"></label>
+<label>Nghĩa tiếng Việt<input id="customMeaning" required maxlength="160"></label>
+<label>Câu ví dụ tiếng Anh<input id="customExample" required maxlength="300"></label>
+<button>Lưu thẻ</button><button type="button" id="cancelEdit" hidden>Hủy sửa</button></form>
+<p id="cardNotice" role="status"></p></details></details><div class="deck"><label for="topic">Chủ đề</label><select id="topic"><option>Du lịch</option><option>Ẩm thực</option><option>Công việc</option><option>Học tập</option><option>Thiên nhiên</option><option>Thẻ của tôi</option><option>Ôn lại</option></select><span id="progress"></span></div>
 <section id="study"><button class="card" id="card"><span class="scene" aria-hidden="true"><i class="sun"></i><i class="hill"></i><i class="hill"></i><i class="hill"></i></span><small id="side"></small><strong id="word"></strong><em id="hint"></em></button>
-<div class="controls"><button id="next">Thẻ tiếp</button><button id="prev">Thẻ trước</button><button id="save">Lưu để ôn</button></div><div class="deck practice"><label for="length">Số câu luyện</label><select id="length"><option>5</option><option>10</option><option selected>15</option></select><button id="startQuiz">Làm trắc nghiệm</button><button id="startTyping">Luyện gõ từ</button></div><p id="count" role="status"></p></section><section id="quiz" hidden><div class="card"><small id="instruction"></small><h2 id="question" tabindex="-1"></h2><div class="answers" id="answers"></div><form id="typing" hidden><label for="entry">Từ tiếng Anh</label><input id="entry" autocomplete="off" spellcheck="false" required><button>Kiểm tra</button></form><p id="feedback" role="status"></p></div><div class="controls"><button id="advance" hidden>Câu tiếp</button><button id="keep" hidden>Lưu từ này</button><button id="back">Về flashcard</button></div></section><details id="stats"><summary>Tiến độ học tập</summary><h3>Lịch sử bài luyện</h3><ul id="history"></ul><h3>Từ thường sai</h3><ul id="mistakes"></ul></details></main>
+<div class="controls"><button id="next">Thẻ tiếp</button><button id="prev">Thẻ trước</button><button id="save">Lưu để ôn</button></div><div class="deck practice"><label for="length">Số câu luyện</label><select id="length"><option>5</option><option>10</option><option selected>15</option></select><button id="startQuiz">Làm trắc nghiệm</button><button id="startTyping">Luyện gõ từ</button></div><p id="count" role="status"></p></section><section id="quiz" hidden><div class="card"><small id="instruction"></small><h2 id="question" tabindex="-1"></h2><div class="answers" id="answers"></div><form id="typing" hidden><label for="entry">Từ tiếng Anh</label><input id="entry" autocomplete="off" spellcheck="false" required><button>Kiểm tra</button></form><p id="feedback" role="status"></p></div><div class="controls"><button id="advance" hidden>Câu tiếp</button><button id="keep" hidden>Lưu từ này</button><button id="back">Về flashcard</button></div></section><details id="stats"><summary>Tiến độ học tập</summary><h3>Lịch sử bài luyện</h3><ul id="history"></ul><h3>Từ thường sai</h3><ul id="mistakes"></ul></details>
+<details id="tutor">
+ <summary>Trợ lý từ vựng</summary>
+ <p id="chatMode">Tra cứu ngoại tuyến trong thư viện từ. Nhập từ tiếng Anh hoặc nghĩa tiếng Việt.</p>
+ <div id="conversation" role="log" aria-label="Hội thoại" aria-live="polite"></div>
+ <form id="chatForm">
+  <label for="message">Câu hỏi của bạn</label>
+  <input id="message" maxlength="1200" placeholder="Ví dụ: journey nghĩa là gì?" required>
+  <button id="sendChat">Gửi</button>
+ </form>
+ <p role="status" id="chatStatus"></p>
+</details></main>
 <script>
 const decks = {
  'Du lịch': [
@@ -97,6 +130,13 @@ const decks = {
  ["tide","thủy triều","The tide rises twice a day here."]]
 };
 const el = id => document.getElementById(id);
+const personalTopic = 'Thẻ của tôi';
+const personalKey = 'la-tu-personal';
+decks[personalTopic] = [];
+try {
+ const data = JSON.parse(localStorage.getItem(personalKey) || '[]');
+ if (Array.isArray(data)) decks[personalTopic] = data.filter(card => Array.isArray(card) && card.length === 3 && card.every(s => typeof s === 'string' && s.trim()));
+} catch {}
 let saved = new Set();
 try {saved = new Set(JSON.parse(localStorage.getItem('la-tu-review') || '[]'));} catch {}
 let index = 0, flipped = false;
@@ -111,6 +151,7 @@ function render() {
  el('side').textContent = flipped ? 'Tiếng Việt' : 'Tiếng Anh';
  el('word').textContent = current ? current[flipped ? 1 : 0] : 'Chưa có thẻ';
  el('hint').textContent = current ? (flipped ? current[2] : 'Nhấn để xem nghĩa') : 'Chọn một chủ đề rồi nhấn “Lưu để ôn”.';
+ if (!current && el('topic').value === personalTopic) el('hint').textContent = 'Mở thư viện để tạo thẻ cá nhân.';
  el('save').textContent = current && saved.has(current[0]) ? 'Bỏ lưu' : 'Lưu để ôn';
  el('startTyping').disabled = el('startQuiz').disabled = el('card').disabled = el('save').disabled = !current;
  el('prev').disabled = el('next').disabled = list.length < 2;
@@ -162,6 +203,7 @@ function showStudy() {
  render();
 }
 function startQuiz(mode = practiceMode) {
+ if (!cards().length) {showStudy(); return;}
  roundTopic = el('topic').value;
  practiceMode = mode;
  missedWords = [];
@@ -259,7 +301,7 @@ function showQuestion() {
   return;
  }
  const meaning = round[position][1];
- const others = Object.values(decks).flat().map(card => card[1]).filter(value => value !== meaning);
+ const others = [...new Set(Object.values(decks).flat().map(card => card[1]))].filter(value => value !== meaning);
  for (const option of shuffle([meaning,...shuffle(others).slice(0,3)])) {
   const button = document.createElement('button');
   button.textContent = option;
@@ -296,9 +338,132 @@ if (location.search === '?demo=typing') {
  el('length').value = '5';
  startQuiz('Luyện gõ từ');
 }
+const onlineTutor = document.documentElement.dataset.ai === 'on';
+const turns = [];
+if (onlineTutor) el('chatMode').textContent = 'Gia sư AI · Câu hỏi và ngữ cảnh gần đây được gửi đến OpenAI.';
+function addChatLine(label, message) {
+ const line = document.createElement('p');
+ const author = document.createElement('strong');
+ author.textContent = label + ' · ';
+ line.append(author, document.createTextNode(message));
+ el('conversation').append(line);
+ el('conversation').scrollTop = el('conversation').scrollHeight;
+}
+function lookupVocabulary(message) {
+ const normalize = text => ' ' + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim() + ' ';
+ const query = normalize(message);
+ const matches = Object.values(decks).flat().filter(([word,meaning]) =>
+  [word,meaning].some(term => query.includes(normalize(term))));
+ if (!matches.length) return 'Chưa tìm thấy từ trong bộ thẻ. Hãy thử một từ như “journey” hoặc “hành trình”.';
+ return matches.map(([word,meaning,example]) => word + ' — ' + meaning + '\n' + example).join('\n\n');
+}
+el('chatForm').onsubmit = async event => {
+ event.preventDefault();
+ const message = el('message').value.trim();
+ if (!message || el('sendChat').disabled) return;
+ addChatLine('Bạn',message);
+ el('message').value = '';
+ el('sendChat').disabled = true;
+ try {
+  if (onlineTutor) {
+   el('chatStatus').textContent = 'Đang chờ gia sư AI…';
+   const recent = [...turns.slice(-8),{role:'user',content:message}];
+   const response = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(recent)});
+   if (!response.ok) throw new Error(String(response.status));
+   const {reply} = await response.json();
+   addChatLine('Gia sư AI',reply);
+   turns.push({role:'user',content:message},{role:'assistant',content:reply.slice(0,4000)});
+  } else addChatLine('Bộ thẻ',lookupVocabulary(message));
+  el('chatStatus').textContent = '';
+ } catch (error) {
+  const reason = {'401':'Kiểm tra khóa API trên máy chủ.','403':'Kiểm tra quyền sử dụng mô hình.','429':'Kiểm tra hạn mức API hoặc thử lại sau.'};
+  el('chatStatus').textContent = 'Chưa nhận được phản hồi từ AI. ' + (reason[error.message] || 'Hãy thử lại.');
+  if (!el('message').value) el('message').value = message;
+ } finally {
+  el('sendChat').disabled = false;
+  el('message').focus();
+ }
+};
+function searchKey(text) {
+ return text.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').replace(/\s+/g,' ');
+}
+function actionButton(label, handler) {
+ const button = document.createElement('button');
+ button.type = 'button';
+ button.textContent = label;
+ button.onclick = handler;
+ return button;
+}
+let editingWord = null;
+function clearEditor() {
+ editingWord = null;
+ el('cardForm').reset();
+ el('customWord').readOnly = false;
+ el('cancelEdit').hidden = true;
+}
+function writePersonal(entries) {
+ try {localStorage.setItem(personalKey,JSON.stringify(entries));}
+ catch {el('cardNotice').textContent = 'Trình duyệt chưa cho phép lưu thẻ.';return false;}
+ decks[personalTopic] = entries;
+ return true;
+}
+function renderLibrary() {
+ const query = searchKey(el('searchWord').value);
+ const list = el('foundWords');
+ list.replaceChildren();
+ for (const [topic,entries] of Object.entries(decks)) {
+  for (const [i,[word,meaning,example]] of entries.entries()) {
+   if (![word,meaning].some(value => searchKey(value).includes(query))) continue;
+   const row = document.createElement('li');
+   const label = document.createElement('span');
+   label.textContent = word + ' — ' + meaning + ' · ' + topic;
+   row.append(label,actionButton('Mở thẻ',() => {
+    if (!canLeavePractice()) return;
+    el('topic').value = topic;
+    index = i;
+    flipped = false;
+    showStudy();
+    el('library').open = false;
+    el('card').focus();
+   }));
+   if (topic === personalTopic) row.append(actionButton('Sửa',() => {
+    editingWord = word;
+    el('cardForm').closest('details').open = true;
+    el('customWord').value = word;
+    el('customWord').readOnly = true;
+    el('customMeaning').value = meaning;
+    el('customExample').value = example;
+    el('cancelEdit').hidden = false;
+    el('customMeaning').focus();
+   }),actionButton('Xóa',() => {
+    if (!window.confirm('Xóa thẻ “' + word + '”?')) return;
+    if (!writePersonal(entries.filter(card => card[0] !== word))) return;
+    saved.delete(word);
+    try {localStorage.setItem('la-tu-review',JSON.stringify([...saved]));} catch {}
+    if (editingWord === word) clearEditor();
+    renderLibrary();
+    if (el('quiz').hidden) render();
+   }));
+   list.append(row);
+  }
+ }
+ el('foundCount').textContent = list.children.length ? list.children.length + ' từ' : 'Không tìm thấy từ phù hợp.';
+}
+el('searchWord').oninput = renderLibrary;
+el('cancelEdit').onclick = clearEditor;
+el('cardForm').onsubmit = event => {
+ event.preventDefault();
+ const card = ['customWord','customMeaning','customExample'].map(id => el(id).value.trim());
+ if (card.some(value => !value)) {el('cardNotice').textContent = 'Hãy điền đủ từ, nghĩa và ví dụ.';return;}
+ if (!editingWord && Object.values(decks).flat().some(entry => searchKey(entry[0]) === searchKey(card[0]))) {
+  el('cardNotice').textContent = 'Từ này đã có trong thư viện.';return;
+ }
+ const entries = editingWord ? decks[personalTopic].map(old => old[0] === editingWord ? card : old) : [...decks[personalTopic],card];
+ if (!writePersonal(entries)) return;
+ clearEditor();
+ renderLibrary();
+ if (el('quiz').hidden) render();
+ el('cardNotice').textContent = 'Đã lưu thẻ vào chủ đề Thẻ của tôi.';
+};
+renderLibrary();
 </script></html>
-
-
-
-
-
