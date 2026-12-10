@@ -2,6 +2,23 @@
 
 Lá từ giúp người học tự kiểm tra khả năng nhớ nghĩa của 75 từ tiếng Anh. Bộ thẻ gồm năm chủ đề **Du lịch**, **Ẩm thực**, **Công việc**, **Học tập** và **Thiên nhiên**, mỗi chủ đề có 15 từ. Người học đọc từ ở mặt trước, tự đoán nghĩa rồi lật thẻ để đối chiếu với nghĩa tiếng Việt và một câu ví dụ tiếng Anh.
 
+## Đối chiếu sáu yêu cầu của bài tập
+
+| Yêu cầu | Minh chứng và cách kiểm tra |
+| --- | --- |
+| Luật và phương pháp phát triển | [CLAUDE.md](./CLAUDE.md) mô tả cách tái hiện lỗi, thay đổi, kiểm thử và bàn giao. |
+| Skills | [flashcard-ui](./.claude/skills/flashcard-ui/SKILL.md) hướng dẫn triển khai giao diện. [flashcard-qa](./.claude/skills/flashcard-qa/SKILL.md) hướng dẫn kiểm tra luồng học và chatbot. Trong Claude Code có thể gọi `/flashcard-ui` và `/flashcard-qa`. |
+| MCP | [.mcp.json](./.mcp.json) cấu hình Stitch cho thiết kế và Playwright cho thao tác trình duyệt. |
+| Design system | [DESIGN.md](./DESIGN.md) lưu bảng token, kiểu chữ, bố cục và trạng thái tương tác. Các biến CSS tương ứng nằm ở đầu [index.html](./index.html). Design system đã được tạo trong [dự án Stitch Lá từ](https://stitch.withgoogle.com/projects/1506563503668323583), mã tài sản `47fbdc77777d43ff8ffdf613cdd74e8b`. Dự án Stitch riêng tư; bản Markdown dùng để đối chiếu khi chấm bài. |
+| Test tự động | [Bộ test](./tests/) gồm kiểm thử giao diện và HTTP. [Workflow](./.github/workflows/tests.yml) cấu hình chạy khi push hoặc tạo pull request. |
+| Chatbot AI | [chat_server.py](./chat_server.py) gọi OpenAI Responses API. Phần **Trợ lý từ vựng** bên dưới hướng dẫn bật AI và thử hội thoại nhiều lượt. |
+
+### Dùng MCP trong môi trường phát triển
+
+1. Để làm việc với thiết kế, đặt biến môi trường `STITCH_API_KEY` bằng khóa Stitch của người phát triển trước khi khởi động Claude Code.
+2. Để điều khiển trình duyệt qua MCP, cần Node.js và Chrome. Chạy `npx -y @playwright/mcp@latest --headless --isolated --port 8931` trong một terminal và giữ terminal đó mở.
+3. Mở Claude Code từ thư mục repo, cho phép các server của dự án rồi dùng `/mcp` để kiểm tra kết nối. Thử yêu cầu liệt kê dự án Stitch hoặc mở trang Flashcard bằng Playwright. Hai server phục vụ lúc phát triển; người học có thể mở HTML trực tiếp.
+
 ## Cách mở bài
 
 Trên GitHub, mở trang chính của kho **Flashcard**, chọn **Code → Download ZIP**, rồi giải nén. Mở thư mục vừa giải nén và nhấp đúp vào `index.html` để chạy bài. Với kho riêng tư, giảng viên cần đăng nhập bằng tài khoản đã được cấp quyền.
@@ -63,3 +80,20 @@ Chọn **Tạo hoặc sửa thẻ cá nhân**, nhập từ mới, nghĩa và câ
 | Lưu trữ trên trình duyệt | Dùng localStorage để lưu thẻ cá nhân, bộ ôn và lịch sử. |
 | Python và HTTP API | Máy chủ tùy chọn nhận hội thoại, gọi OpenAI Responses API và trả kết quả cho giao diện. |
 | Git, GitHub và kiểm thử | Quản lý phiên bản và kiểm tra luồng sử dụng qua trình duyệt. |
+
+## Chạy test tự động
+
+Dùng Python 3.12 và chạy các lệnh sau trong PowerShell tại thư mục dự án. Bộ test tự mở trình duyệt với dữ liệu riêng và tự khởi động máy chủ thử nghiệm trên một cổng trống.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+~~~
+
+Nếu muốn dùng Microsoft Edge đã cài trên Windows, đặt `$env:TEST_BROWSER_CHANNEL = 'msedge'` trước khi chạy test. Khi đó có thể bỏ qua bước tải Chromium.
+
+Bốn test giao diện kiểm tra lật và lưu thẻ, tìm thẻ cá nhân không dấu và luyện gõ, chấm trắc nghiệm, cùng tra cứu ngoại tuyến. Ba test API kiểm tra luồng hội thoại có ngữ cảnh, tình huống thiếu khóa và câu hỏi trống. Phản hồi OpenAI được mô phỏng nên việc chạy test không cần khóa API hay phát sinh phí AI.
+
+Workflow **Flashcard tests** trong tab **Actions** chạy khi push, mở hoặc cập nhật pull request, và hỗ trợ chạy thủ công.
